@@ -1,0 +1,21 @@
+{
+  "name": "fc-event-ops",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @fc-event/shared && concurrently -n API,WEB -c yellow,cyan \"npm run dev -w @fc-event/api\" \"npm run dev -w @fc-event/web\"",
+    "build": "npm run build -w @fc-event/shared && npm run build -w @fc-event/api && npm run build -w @fc-event/web",
+    "test": "npm run build -w @fc-event/shared && npm run test -w @fc-event/api",
+    "typecheck": "npm run build -w @fc-event/shared && npm run typecheck -w @fc-event/api && npm run typecheck -w @fc-event/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
